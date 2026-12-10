@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misja do 22:00 🌿</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #e6f2ff;
+  color: #304438;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 30px 24px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 15px 40px #365b4930;
+}
+
+h1 {
+  font-size: 25px;
+  line-height: 1.35;
+  color: #174c39;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #87958c;
+}
+
+.field {
+  background: #174c39;
+  padding: 25px 10px;
+  border-radius: 12px;
+  margin: 25px 0;
+  color: #f5f4e9;
+}
+
+.clock {
+  font-size: clamp(42px, 12vw, 58px);
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.progress {
+  height: 9px;
+  background: #e4eee6;
+  border-radius: 20px;
+  margin: 20px 0 8px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  width: 0%;
+  background: #789b64;
+  transition: width 0.5s;
+}
+
+.percent {
+  color: #87958c;
+  font-size: 12px;
+}
+
+.message {
+  color: #71847a;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 65px;
+  margin: 22px 0;
+}
+
+button {
+  background: #174c39;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 13px;
+  margin: 4px;
+}
+
+button:hover {
+  background: #28694d;
+}
+
+.secondary {
+  background: #e7f0e7;
+  color: #174c39;
+}
+
+.footer {
+  margin-top: 20px;
+  color: #a0aaa3;
+  font-size: 11px;
+}
+
+#finish {
+  display: none;
+  color: #174c39;
+  font-size: 21px;
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Misja: przetrwać zmianę 🌿</h1>
+<p class="subtitle">Jeszcze trochę i zaczyna się prawdziwe życie!</p>
+
+<div id="normal">
+
+<div class="field">
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="clock-label">DO KOŃCA ZMIANY</div>
+</div>
+
+<div class="progress">
+  <div class="bar" id="bar"></div>
+</div>
+
+<div class="percent" id="percent"></div>
+
+<div class="message" id="message">
+  💚 Dasz radę! Najlepsze jest jeszcze przed Tobą.
+</div>
+
+<button onclick="motivate()">POCIESZ MNIE 😂</button>
+<button class="secondary" onclick="surprise()">NIESPODZIANKA 🎁</button>
+
+<div class="footer">
+  Oficjalny system odliczania do wolności.
+  <br>Po 22:00 praca nie istnieje. 😎
+</div>
+
+</div>
+
+<div id="finish">
+  🎉🎉🎉<br>
+  KONIEC ZMIANY!<br>
+  UCIEKAJ DO DOMU! 🏃<br>
+  <small>JESTEŚ WOLNY! 💚</small>
+</div>
+
+</div>
+
+<script>
+const messages = [
+"💚 Jeszcze trochę! Dasz radę!",
+"😂 Twoja zmiana ma datę ważności. To dobra wiadomość!",
+"🍕 W domu czeka coś lepszego niż praca.",
+"🛋️ Kanapa już przygotowuje miejsce.",
+"🏆 Poziom wytrwałości: mistrzowski!",
+"💸 Każda minuta przybliża Cię do wypłaty!",
+"🌿 Oddychaj. Jesteś coraz bliżej końca.",
+"😎 Jeszcze chwila i możesz udawać, że nie znasz swojego pracodawcy.",
+"🐸 Nawet żaba wierzy, że przetrwasz!",
+"❤️ Wszystko będzie dobrze. Jeszcze tylko troszeczkę."
+];
+
+function motivate() {
+  const item = messages[Math.floor(Math.random() * messages.length)];
+  document.getElementById("message").textContent = item;
+}
+
+function surprise() {
+  document.getElementById("message").textContent =
+    "🎁 GRATULACJE! Otrzymujesz wirtualny medal za przetrwanie tej zmiany! 🏅💚";
+}
+
+function updateClock() {
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(22, 0, 0, 0);
+
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+
+  const diff = end - now;
+
+  if (diff <= 0) {
+    document.getElementById("normal").style.display = "none";
+    document.getElementById("finish").style.display = "block";
+    return;
+  }
+
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("clock").textContent =
+    [h, m, s].map(x => String(x).padStart(2, "0")).join(":");
+
+  const progress = ((now - start) / (end - start)) * 100;
+
+  document.getElementById("bar").style.width = progress + "%";
+  document.getElementById("percent").textContent =
+    "Już " + progress.toFixed(1) + "% drogi do wolności 💪";
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
