@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Misja do 22:00 🌿</title>
+<title>Misja do 22:00 🐾</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -12,186 +12,243 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  padding: 30px 16px;
   font-family: Arial, sans-serif;
-  background: #e6f2ff;
-  color: #304438;
+  background: #e9f1e8;
+  color: #234735;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 470px;
 }
 
 .card {
-  width: 100%;
-  max-width: 430px;
-  background: white;
-  padding: 30px 24px;
-  border-radius: 22px;
+  background: #fffefa;
+  padding: 28px 23px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px #244b351c;
   text-align: center;
-  box-shadow: 0 15px 40px #365b4930;
+  margin-bottom: 18px;
 }
 
 h1 {
-  font-size: 25px;
-  line-height: 1.35;
+  font-size: 26px;
   color: #174c39;
+  margin: 0 0 9px;
 }
 
 .subtitle {
-  font-size: 14px;
-  color: #87958c;
+  font-size: 13px;
+  color: #89978b;
 }
 
-.field {
+.paws {
+  color: #789879;
+  letter-spacing: 8px;
+  font-size: 20px;
+  margin: 12px;
+}
+
+.timer-box {
   background: #174c39;
+  color: white;
   padding: 25px 10px;
-  border-radius: 12px;
-  margin: 25px 0;
-  color: #f5f4e9;
+  border-radius: 17px;
+  margin: 23px 0 15px;
 }
 
 .clock {
   font-size: clamp(42px, 12vw, 58px);
   font-weight: bold;
-  letter-spacing: 1px;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
 }
 
 .clock-label {
   font-size: 11px;
   letter-spacing: 3px;
-  margin-top: 8px;
+  margin-top: 9px;
+  color: #dce9df;
 }
 
 .progress {
   height: 9px;
-  background: #e4eee6;
+  background: #e6eee4;
   border-radius: 20px;
-  margin: 20px 0 8px;
   overflow: hidden;
+  margin-top: 17px;
 }
 
 .bar {
   height: 100%;
-  width: 0%;
-  background: #789b64;
-  transition: width 0.5s;
+  width: 0;
+  background: #83a77b;
+  transition: width 1s;
 }
 
-.percent {
-  color: #87958c;
-  font-size: 12px;
+.small {
+  font-size: 11px;
+  color: #92a092;
+  margin-top: 8px;
+}
+
+.cat-photo {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  border-radius: 17px;
+  background: #e8eee5;
+  margin-top: 14px;
+}
+
+.cat-name {
+  display: inline-block;
+  background: #174c39;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  margin: 15px 0 8px;
+}
+
+.cat-description {
+  color: #708476;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 48px;
 }
 
 .message {
-  color: #71847a;
-  font-size: 14px;
+  background: #f0f5ed;
+  border-radius: 15px;
+  padding: 20px 12px;
+  color: #315a3e;
+  font-size: 15px;
   line-height: 1.7;
+  margin: 15px 0;
   min-height: 65px;
-  margin: 22px 0;
 }
 
 button {
   background: #174c39;
   color: white;
   border: none;
-  padding: 13px 20px;
-  border-radius: 25px;
+  padding: 13px 19px;
+  border-radius: 30px;
+  margin: 5px;
   cursor: pointer;
   font-size: 13px;
-  margin: 4px;
+  transition: .2s;
 }
 
 button:hover {
-  background: #28694d;
+  background: #397653;
+  transform: translateY(-2px);
 }
 
 .secondary {
-  background: #e7f0e7;
+  background: #e7eee4;
   color: #174c39;
 }
 
 .footer {
-  margin-top: 20px;
-  color: #a0aaa3;
   font-size: 11px;
+  color: #a0aa9f;
+  margin-top: 18px;
 }
 
 #finish {
   display: none;
   color: #174c39;
-  font-size: 21px;
+  font-size: 24px;
   line-height: 1.7;
+}
+
+.heart {
+  display: inline-block;
+  animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<div class="container">
 
-<h1>Misja: przetrwać zmianę 🌿</h1>
-<p class="subtitle">Jeszcze trochę i zaczyna się prawdziwe życie!</p>
+  <div class="card">
+    <div class="paws">🐾 ♡ 🐾</div>
+    <h1>Misja: do 22:00 🌿</h1>
+    <div class="subtitle">Oficjalne odliczanie do wolności</div>
 
-<div id="normal">
+    <div id="normal">
+      <div class="timer-box">
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="clock-label">GODZINY · MINUTY · SEKUNDY</div>
+      </div>
 
-<div class="field">
-  <div class="clock" id="clock">00:00:00</div>
-  <div class="clock-label">DO KOŃCA ZMIANY</div>
-</div>
+      <div class="progress">
+        <div class="bar" id="bar"></div>
+      </div>
+      <div class="small" id="percent"></div>
+    </div>
 
-<div class="progress">
-  <div class="bar" id="bar"></div>
-</div>
+    <div id="finish">
+      🎉🐈🎉<br>
+      KONIEC ZMIANY!<br>
+      MIAU I DO DOMU!<br>
+      <span class="heart">♡</span>
+    </div>
+  </div>
 
-<div class="percent" id="percent"></div>
+  <div class="card">
+    <h2>🐾 Jakim kotem dziś jesteś?</h2>
 
-<div class="message" id="message">
-  💚 Dasz radę! Najlepsze jest jeszcze przed Tobą.
-</div>
+    <img id="catPhoto"
+         class="cat-photo"
+         src="https://cataas.com/cat?width=700&height=500"
+         alt="Zdjęcie kotka"
+         onerror="this.src='https://placekitten.com/700/500'">
 
-<button onclick="motivate()">POCIESZ MNIE 😂</button>
-<button class="secondary" onclick="surprise()">NIESPODZIANKA 🎁</button>
+    <div class="cat-name" id="catName">Kot kocykowy ♡</div>
 
-<div class="footer">
-  Oficjalny system odliczania do wolności.
-  <br>Po 22:00 praca nie istnieje. 😎
-</div>
+    <div class="cat-description" id="catDescription">
+      Dzisiaj potrzebujesz ciepłego kocyka, spokoju i czegoś dobrego. ♡
+    </div>
 
-</div>
+    <div class="small" id="catDate"></div>
+  </div>
 
-<div id="finish">
-  🎉🎉🎉<br>
-  KONIEC ZMIANY!<br>
-  UCIEKAJ DO DOMU! 🏃<br>
-  <small>JESTEŚ WOLNY! 💚</small>
-</div>
+  <div class="card">
+    <h2>Małe przypomnienie 💌</h2>
+
+    <div class="message" id="message">
+      Jeszcze tylko troszeczkę! Dasz radę! ♡
+    </div>
+
+    <button onclick="newMessage()">POTRZEBUJĘ MOTYWACJI</button>
+    <button class="secondary" onclick="surprise()">NIESPODZIANKA 🎁</button>
+
+    <div class="footer">
+      Stworzone z miłością i dużą ilością miauczenia 🐈
+      <br>♡ ｡ﾟ•┈୨♡୧┈•ﾟ｡ ♡
+    </div>
+  </div>
 
 </div>
 
 <script>
-const messages = [
-"💚 Jeszcze trochę! Dasz radę!",
-"😂 Twoja zmiana ma datę ważności. To dobra wiadomość!",
-"🍕 W domu czeka coś lepszego niż praca.",
-"🛋️ Kanapa już przygotowuje miejsce.",
-"🏆 Poziom wytrwałości: mistrzowski!",
-"💸 Każda minuta przybliża Cię do wypłaty!",
-"🌿 Oddychaj. Jesteś coraz bliżej końca.",
-"😎 Jeszcze chwila i możesz udawać, że nie znasz swojego pracodawcy.",
-"🐸 Nawet żaba wierzy, że przetrwasz!",
-"❤️ Wszystko będzie dobrze. Jeszcze tylko troszeczkę."
-];
 
-function motivate() {
-  const item = messages[Math.floor(Math.random() * messages.length)];
-  document.getElementById("message").textContent = item;
-}
-
-function surprise() {
-  document.getElementById("message").textContent =
-    "🎁 GRATULACJE! Otrzymujesz wirtualny medal za przetrwanie tej zmiany! 🏅💚";
-}
+// LICZNIK DO 22:00
 
 function updateClock() {
   const now = new Date();
@@ -214,17 +271,112 @@ function updateClock() {
   const s = Math.floor((diff % 60000) / 1000);
 
   document.getElementById("clock").textContent =
-    [h, m, s].map(x => String(x).padStart(2, "0")).join(":");
+    [h,m,s].map(x => String(x).padStart(2,"0")).join(":");
 
-  const progress = ((now - start) / (end - start)) * 100;
+  const progress = ((now-start)/(end-start))*100;
 
   document.getElementById("bar").style.width = progress + "%";
   document.getElementById("percent").textContent =
-    "Już " + progress.toFixed(1) + "% drogi do wolności 💪";
+    progress.toFixed(1) + "% drogi do wolności 💚";
 }
 
+// KOT DNIA
+
+const cats = [
+  {
+    name: "Kot kocykowy ♡",
+    description: "Dzisiaj potrzebujesz ciepłego kocyka, spokoju i czegoś dobrego. Świat może chwilę poczekać."
+  },
+  {
+    name: "Kot szef 😼",
+    description: "Masz dzisiaj energię szefa. Wszystko pod kontrolą, nawet jeśli nie do końca wiesz, co robisz."
+  },
+  {
+    name: "Kot leniuszek 💤",
+    description: "Twoja bateria ma 2%, ale nadal jesteś absolutnie cudownym kotkiem."
+  },
+  {
+    name: "Kot nocny 🌙",
+    description: "W dzień trochę śpisz, wieczorem odzyskujesz moc. Noc należy do Ciebie!"
+  },
+  {
+    name: "Kot pracuś 🐾",
+    description: "Dzielnie działasz, nawet jeśli wolałbyś właśnie spać na parapecie."
+  },
+  {
+    name: "Kot przytulas ❤️",
+    description: "Dzisiaj rozdajesz ciepło. Pamiętaj, że sam też zasługujesz na przytulenie."
+  },
+  {
+    name: "Kot szczęściarz 🍀",
+    description: "Dzisiaj zasługujesz na same dobre rzeczy, pyszne jedzenie i zero stresu."
+  }
+];
+
+const today = new Date();
+
+const dateKey = [
+  today.getFullYear(),
+  String(today.getMonth()+1).padStart(2,"0"),
+  String(today.getDate()).padStart(2,"0")
+].join("-");
+
+// Ten sam kot przez cały dzień, inny następnego dnia.
+
+const dayNumber = Math.floor(
+  new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime()
+  / 86400000
+);
+
+const catIndex = dayNumber % cats.length;
+const cat = cats[catIndex];
+
+document.getElementById("catName").textContent = cat.name;
+document.getElementById("catDescription").textContent = cat.description;
+document.getElementById("catDate").textContent = "Kotek na dzień: " + dateKey;
+
+// ZDJĘCIE KOTKA
+
+const photoKey = "cat-photo-" + dateKey;
+let savedPhoto = localStorage.getItem(photoKey);
+
+if (!savedPhoto) {
+  savedPhoto = "https://cataas.com/cat?width=700&height=500&date=" + dateKey;
+  localStorage.setItem(photoKey,savedPhoto);
+}
+
+document.getElementById("catPhoto").src = savedPhoto;
+
+// LOSOWE WIADOMOŚCI
+
+const messages = [
+  "Jeszcze troszeczkę! Dasz radę! ♡",
+  "Pamiętaj: nawet mały kotek ma wielką moc. 🐈",
+  "Wysyłam Ci milion wirtualnych przytulasów! ❤️",
+  "Twoja kanapa już na Ciebie czeka.",
+  "Miau! Jesteś naprawdę dzielny! 🐾",
+  "Nie musisz być idealny. Wystarczy, że jesteś sobą. ♡",
+  "Wdech, wydech. Jeszcze tylko trochę!",
+  "Gdyby zmęczenie było kotem, właśnie byśmy je wygłaskali. 😂",
+  "Jesteś ważny. Nie zapominaj o tym. 💚",
+  "Oficjalnie przyznaję Ci medal za przetrwanie! 🏅"
+];
+
+function newMessage() {
+  const index = Math.floor(Math.random()*messages.length);
+  document.getElementById("message").textContent = messages[index];
+}
+
+function surprise() {
+  document.getElementById("message").textContent =
+    "🎁 NIESPODZIANKA! Właśnie otrzymujesz niewidzialnego kotka, 100 przytulasów i dzień bez stresu! ฅ^•ﻌ•^ฅ";
+}
+
+// START
+
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
+
 </script>
 
 </body>
